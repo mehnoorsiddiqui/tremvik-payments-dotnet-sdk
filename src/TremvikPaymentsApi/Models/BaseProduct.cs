@@ -1,0 +1,43 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
+using TremvikPaymentsApi.Core.Models;
+
+namespace TremvikPaymentsApi.Models;
+
+public record BaseProduct
+{
+    [JsonPropertyName("title")]
+    [MaxLength(150)]
+    public required string Title
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    /// <summary>
+    /// A detailed description of the product.
+    /// <list type="bullet">
+    ///   <item><description>Must be valid UTF-8 text</description></item>
+    ///   <item><description>Supports Markdown for formatting</description></item>
+    ///   <item><description>HTML is not permitted and will be rejected</description></item>
+    /// </list>
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("description")]
+    [MaxLength(5000)]
+    public string? Description { get; init; }
+
+    /// <summary>
+    /// A product's starting price, before applying modifiers.
+    /// </summary>
+    [JsonPropertyName("basePrice")]
+    public required AmountDecimal BasePrice
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}
