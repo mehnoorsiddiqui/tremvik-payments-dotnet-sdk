@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using TremvikPaymentsApi.Core.Models;
 
@@ -38,9 +39,13 @@ public record LinkCard
 
     /// <summary>
     /// The name of the cardholder as it appears on the card.
+    /// <para>
+    /// Name of the cardholder as it appears on the card, at most 26 characters.
+    /// </para>
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("holderName")]
+    [MaxLength(26)]
     public string? HolderName { get; init; }
 
     /// <summary>

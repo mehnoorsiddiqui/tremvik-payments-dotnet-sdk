@@ -8,6 +8,9 @@ public record CardPaymentPaymentProcessingDetails
 {
     /// <summary>
     /// Where the card charge stands. It goes from <c>initiated</c> (sent to the card network) to <c>confirmed</c> (approved by the card's issuer), then <c>settled</c> and <c>completed</c>. <c>failed</c> means it was declined or could not be processed (see <c>failureCode</c>); <c>canceled</c> means it was voided before it settled.
+    /// <para>
+    /// <c>authorized</c>: the card's issuer approved the charge and it has not settled yet; it can still be voided. <c>settled</c> and <c>completed</c>: the funds were taken.
+    /// </para>
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]

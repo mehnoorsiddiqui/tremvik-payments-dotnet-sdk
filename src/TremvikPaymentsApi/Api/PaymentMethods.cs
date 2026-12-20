@@ -99,6 +99,9 @@ public sealed class PaymentMethods
     /// <para>
     /// Token scopes needed: <c>read:payment-methods</c>.
     /// </para>
+    /// <para>
+    /// Listed purse payment methods are summaries: their <c>purse</c> gives the purse ID but not its <c>purseType</c>. To find the account's default purse, list purses with <c>purseType=default</c> (GET /purses) and take the payment method whose <c>purse.purseId</c> matches, or read the payment method (GET /payment-methods/{paymentMethodId}).
+    /// </para>
     /// </remarks>
     public Task<IReadOnlyList<PaymentMethod>> ListPaymentMethods(ListPaymentMethodsRequest request,
         RequestOptions? requestOptions = null,
@@ -127,6 +130,9 @@ public sealed class PaymentMethods
     /// Retrieve a list of payment methods associated with a Tremvik account.
     /// <para>
     /// Token scopes needed: <c>read:payment-methods</c>.
+    /// </para>
+    /// <para>
+    /// Listed purse payment methods are summaries: their <c>purse</c> gives the purse ID but not its <c>purseType</c>. To find the account's default purse, list purses with <c>purseType=default</c> (GET /purses) and take the payment method whose <c>purse.purseId</c> matches, or read the payment method (GET /payment-methods/{paymentMethodId}).
     /// </para>
     /// </remarks>
     public Task<ApiResult<IReadOnlyList<PaymentMethod>, ListPaymentMethodsError>> ListPaymentMethodsAsResult(ListPaymentMethodsRequest request,

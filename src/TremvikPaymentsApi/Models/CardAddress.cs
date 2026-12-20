@@ -25,10 +25,13 @@ public record CardAddress
 
     /// <summary>
     /// City name.
+    /// <para>
+    /// At most 24 characters.
+    /// </para>
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("city")]
-    [MaxLength(32)]
+    [MaxLength(24)]
     public string? City { get; init; }
 
     /// <summary>

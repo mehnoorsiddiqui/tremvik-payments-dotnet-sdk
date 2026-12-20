@@ -2,7 +2,7 @@
 
 # Payments — operations
 
-Accessor: `client.Payments` · Source: `src/TremvikPaymentsApi/Api/Payments.cs` · 15 operations
+Accessor: `client.Payments` · Source: `src/TremvikPaymentsApi/Api/Payments.cs` · 14 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -80,25 +80,6 @@ Accessor: `client.Payments` · Source: `src/TremvikPaymentsApi/Api/Payments.cs` 
 | `CreatePaymentRoutesError` | `src/TremvikPaymentsApi/Errors/CreatePaymentRoutesError.cs` |
 | `GenericError` | `src/TremvikPaymentsApi/Models/GenericError.cs` |
 | `PaymentRoutesValidationError` | `src/TremvikPaymentsApi/Models/PaymentRoutesValidationError.cs` |
-
-### CreateReversal
-
-- **Auth**: `options.OAuth2Auth` (scopes: `write:payments`)
-- **Signature**: `CreateReversal(CreateReversalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-  - required: `PaymentId`, `XIdempotencyKey`, `AccountId`, `Body`
-- **Returns**: `Reversal`
-- **Result**: `Task<ApiResult<Reversal, CreateReversalError>> CreateReversalAsResult(CreateReversalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Error**: `ApiException<CreateReversalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetGenericError([NotNullWhen(true)] out GenericError? value)` [400, 409] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 403, 404, 429, 500, 504] · `TryGetReversalValidationError([NotNullWhen(true)] out ReversalValidationError? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
-
-| Type | Source |
-| --- | --- |
-| `CreateReversalRequest` | `src/TremvikPaymentsApi/Requests/Payments/CreateReversalRequest.cs` |
-| `CreateReversal` | `src/TremvikPaymentsApi/Models/CreateReversal.cs` |
-| `Reversal` | `src/TremvikPaymentsApi/Models/AnyOf/Reversal.cs` |
-| `CreateReversalError` | `src/TremvikPaymentsApi/Errors/CreateReversalError.cs` |
-| `GenericError` | `src/TremvikPaymentsApi/Models/GenericError.cs` |
-| `ReversalValidationError` | `src/TremvikPaymentsApi/Models/ReversalValidationError.cs` |
 
 ### CreateVoid
 

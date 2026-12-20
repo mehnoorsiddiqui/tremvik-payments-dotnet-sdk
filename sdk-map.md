@@ -9,7 +9,7 @@
 | SDK display name | Tremvik Payments API |
 | Root namespace | `TremvikPaymentsApi` |
 | Target frameworks | `net10.0`, `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
-| API spec version | `2.0.0` |
+| API spec version | `3.0.0` |
 | Generator | APIMatic |
 
 Staleness check: the API spec version above changes when the SDK is regenerated from a new spec. If a lookup here fails to compile, trust the compiler and re-read the source file named in the row.
@@ -90,7 +90,7 @@ Core result and error types — public members with their **declared types**, ve
 
 | Type | Public members | Source |
 | --- | --- | --- |
-| `ApiError` — abstract base of the 208 typed error classes in `src/TremvikPaymentsApi/Errors/` | `TryGetRawError([NotNullWhen(true)] out RawError? error): bool` | `src/TremvikPaymentsApi/Core/ErrorResponse/ApiError.cs` |
+| `ApiError` — abstract base of the 207 typed error classes in `src/TremvikPaymentsApi/Errors/` | `TryGetRawError([NotNullWhen(true)] out RawError? error): bool` | `src/TremvikPaymentsApi/Core/ErrorResponse/ApiError.cs` |
 | `RawError` | `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?` | `src/TremvikPaymentsApi/Core/ErrorResponse/RawError.cs` |
 | `ApiResult<TResponse, TError>` — what every `…AsResult` sibling returns (namespace `TremvikPaymentsApi.Core.Models`) | `StatusCode: HttpStatusCode` · `Headers: HttpResponseHeaders` · `ContentType: MediaTypeHeaderValue?` · `TryGetResponse([MaybeNullWhen(false)] out TResponse response): bool` · `TryGetError([MaybeNullWhen(false)] out TError error): bool` · `Match<TResult>(Func<TResponse, TResult> onSuccess, Func<TError, TResult> onFailure): TResult` · `Match(Action<TResponse> onSuccess, Action<TError> onFailure): void` · `Deconstruct(out bool isSuccess, [NotNullWhen(true)] out TResponse? response, [NotNullWhen(false)] out TError? error): void` · `GetResponseOrThrow(): TResponse` | `src/TremvikPaymentsApi/Core/Models/ApiResult.cs` |
 
@@ -153,11 +153,11 @@ else if (result.TryGetError(out var error))
 }
 ```
 
-Of **209 operations**, **208 are Case A (typed)** and **1 is Case B (raw)**.
+Of **208 operations**, **207 are Case A (typed)** and **1 is Case B (raw)**.
 
 ---
 
-## Operations — by controller (44 groups, 209 operations)
+## Operations — by controller (44 groups, 208 operations)
 
 Each links to a sub-page with one row per operation: signature, the request record's required members, query-param wire names (with the serialization style where the spec declares one), return type, the `…AsResult` sibling, error Case A/B, and Case A's typed accessors with their statuses. Each operation also carries a **Type sources** table — every type it names, with the file that declares it — so resolving a body, return, or error payload to its source is a lookup, never a search. `RawError` is excluded there (its members and path are above); an operation with no table names nothing but primitives and `RawError`.
 
@@ -204,7 +204,7 @@ Each links to a sub-page with one row per operation: signature, the request reco
 | `PaymentConfigApi` | 3 | [map/operations/PaymentConfigApi.md](map/operations/PaymentConfigApi.md) |
 | `PaymentLinks` | 6 | [map/operations/PaymentLinks.md](map/operations/PaymentLinks.md) |
 | `PaymentMethods` | 2 | [map/operations/PaymentMethods.md](map/operations/PaymentMethods.md) |
-| `Payments` | 15 | [map/operations/Payments.md](map/operations/Payments.md) |
+| `Payments` | 14 | [map/operations/Payments.md](map/operations/Payments.md) |
 | `Ping` | 1 | [map/operations/Ping.md](map/operations/Ping.md) |
 | `Principals` | 5 | [map/operations/Principals.md](map/operations/Principals.md) |
 | `Products` | 6 | [map/operations/Products.md](map/operations/Products.md) |
@@ -230,13 +230,13 @@ Each links to a sub-page with one row per operation: signature, the request reco
 
 | Group | Count | Directory (file = `<TypeName>.cs`) |
 | --- | --- | --- |
-| Records (plain `record` data models) | 761 | `src/TremvikPaymentsApi/Models/` |
+| Records (plain `record` data models) | 754 | `src/TremvikPaymentsApi/Models/` |
 | Unions (`OneOf`) — variant factories + `TryGet…` + `Match` | 2 | `src/TremvikPaymentsApi/Models/OneOf/` |
-| Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 7 | `src/TremvikPaymentsApi/Models/AnyOf/` |
+| Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 6 | `src/TremvikPaymentsApi/Models/AnyOf/` |
 | Compositions (`AllOf`) — constituent types as `required` properties | 6 | `src/TremvikPaymentsApi/Models/AllOf/` |
 | Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 136 | `src/TremvikPaymentsApi/Models/Enums/` |
-| Typed error classes (`: ApiError`, one per Case A operation) | 208 | `src/TremvikPaymentsApi/Errors/` |
-| Request records (one per operation that takes input; never serialized) | 200 | `src/TremvikPaymentsApi/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
+| Typed error classes (`: ApiError`, one per Case A operation) | 207 | `src/TremvikPaymentsApi/Errors/` |
+| Request records (one per operation that takes input; never serialized) | 199 | `src/TremvikPaymentsApi/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
 
 Conventions: records are immutable, `init`-only; `required` properties must be set in the object initializer; `T?` is optional. A field's wire name is its `[JsonPropertyName]` and often differs from the C# name (`AmountInCents` ↔ `amount_in_cents`) — read it off the property, don't derive it. `OneOf`/`AnyOf` unions wrap `Optional<T>` variants — build via static factory or implicit conversion, read one variant via `TryGet…(out …)` or branch over all of them with the generated `Match`, which takes one `on{Variant}` handler per variant in declaration order and then `otherwise`, which receives the raw `JsonElement` of a value the SDK could not place: unions are open on read, so an unrecognised discriminator value or a body no variant accepts lands in `TryGetUnknown(out JsonElement)` and re-serializes verbatim; pass handlers by name, and treat an added or moved variant as a breaking change; `AllOf` compositions are not unions — every constituent is a `required` property, so set them all, and those constituent properties carry no `[JsonPropertyName]` and have no wire name of their own, because the generated converter flattens each constituent's own fields directly into the one parent JSON object. Enums are **not** C# enums — use the static members, whose names are PascalCase even when the wire value isn't (`CollectionMethod.Invoice`, not `.invoice`); there is no public factory, so resolve a raw value with `TryGetKnownValue` and branch with the generated `Match`, whose `otherwise` arm receives any value the SDK does not declare.
 
@@ -258,7 +258,7 @@ Namespaces by content type (add `using` accordingly):
 
 ## Servers & auth
 
-**OAuth2 (client credentials).** Set `options.OAuth2Auth` with your client id and secret; tokens are fetched from `{baseUrl}/v2/auth/token`. OAuth 2.0 client credentials. Exchange your client id and secret for an access token at the token operation, asking for the scopes you need; send the token as a bearer token. Each operation lists the scopes it needs.
+**OAuth2 (client credentials).** Set `options.OAuth2Auth` with your client id and secret; tokens are fetched from `{baseUrl}/v3/auth/token`. OAuth 2.0 client credentials. Exchange your client id and secret for an access token at the token operation, asking for the scopes you need; send the token as a bearer token. Each operation lists the scopes it needs.
 
 Operation blocks name their credential in an **Auth** bullet; an operation whose spec declares no scheme carries no such bullet.
 
@@ -279,7 +279,7 @@ A required credential you never configured fails the call with `AuthSchemeExcept
 
 | Group | `Production` base URL | Override point |
 | --- | --- | --- |
-| `Default` | `{baseUrl}/v2` | `options.Server.Default.Production.BaseUrl` |
+| `Default` | `{baseUrl}/v3` | `options.Server.Default.Production.BaseUrl` |
 
 `Default` · `Production` template variables: `{baseUrl}` defaults to `"http://127.0.0.1:5400"` — override `options.Server.Default.Production.BaseUrl2`.
 

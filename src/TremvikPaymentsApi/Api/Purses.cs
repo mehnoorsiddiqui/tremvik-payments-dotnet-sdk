@@ -174,6 +174,9 @@ public sealed class Purses
     /// <para>
     /// Token scopes needed: <c>read:purses</c>.
     /// </para>
+    /// <para>
+    /// Filter by <c>purseType=default</c> to find the purse card payments should go to.
+    /// </para>
     /// </remarks>
     public Task<IReadOnlyList<Purse>> ListPurses(ListPursesRequest request,
         RequestOptions? requestOptions = null,
@@ -210,6 +213,9 @@ public sealed class Purses
     /// </para>
     /// <para>
     /// Token scopes needed: <c>read:purses</c>.
+    /// </para>
+    /// <para>
+    /// Filter by <c>purseType=default</c> to find the purse card payments should go to.
     /// </para>
     /// </remarks>
     public Task<ApiResult<IReadOnlyList<Purse>, ListPursesError>> ListPursesAsResult(ListPursesRequest request,

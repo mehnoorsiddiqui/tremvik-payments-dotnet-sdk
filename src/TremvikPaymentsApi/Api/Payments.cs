@@ -50,6 +50,9 @@ public sealed class Payments
     /// <para>
     /// Token scopes needed: <c>read:payments</c>.
     /// </para>
+    /// <para>
+    /// Listed payments are summaries: their <c>source</c> and <c>destination</c> give the payment method type and account but not the payment method ID. Read the payment (GET /payments/{paymentId}) for its payment method IDs.
+    /// </para>
     /// </remarks>
     public Task<IReadOnlyDictionary<string, Payment>> BatchGetPayments(BatchGetPaymentsOperationRequest request,
         RequestOptions? requestOptions = null,
@@ -83,6 +86,9 @@ public sealed class Payments
     /// </para>
     /// <para>
     /// Token scopes needed: <c>read:payments</c>.
+    /// </para>
+    /// <para>
+    /// Listed payments are summaries: their <c>source</c> and <c>destination</c> give the payment method type and account but not the payment method ID. Read the payment (GET /payments/{paymentId}) for its payment method IDs.
     /// </para>
     /// </remarks>
     public Task<ApiResult<IReadOnlyDictionary<string, Payment>, BatchGetPaymentsError>> BatchGetPaymentsAsResult(BatchGetPaymentsOperationRequest request,
@@ -311,81 +317,6 @@ public sealed class Payments
             cancellationToken);
 
     /// <summary>
-    /// Create reversal
-    /// </summary>
-    /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
-    /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Reversal"/> instance.</returns>
-    /// <exception cref="ApiException{TError}"> of <see cref="CreateReversalError"/> when the server returns an error response.</exception>
-    /// <remarks>
-    /// Reverses a card payment by initiating a void or refund depending on the transaction status.
-    /// Reversing an auth-capture <c>card-payment</c> payment with no captures cancels the entire <c>capturableAmount</c>.
-    /// An auth-capture <c>card-payment</c> payment with one final capture is canceled or refunded depending on its processing state.
-    /// Auth-capture <c>card-payment</c> payments with a non-final capture or multiple captures are not supported.
-    /// <para>
-    ///
-    /// Token scopes needed: <c>write:payments</c>.
-    /// </para>
-    /// </remarks>
-    public Task<Reversal> CreateReversal(CreateReversalRequest request,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default) =>
-        _rawClient.Execute(
-            _server.Default("/payments/{paymentId}/reversals"),
-            [new TemplateParam("paymentId", request.PaymentId)],
-            [],
-            [
-                new HeaderParam("x-idempotency-key", request.XIdempotencyKey),
-                new HeaderParam("Account-Id", request.AccountId),
-                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
-            ],
-            HttpMethod.Post,
-            JsonRequest.Create(request.Body),
-            JsonResponse.Create<Reversal>(),
-            CreateReversalError.Response,
-            _auth.OAuth2Auth.ForScopes("write:payments"),
-            requestOptions,
-            cancellationToken);
-
-    /// <summary>
-    /// Create reversal
-    /// </summary>
-    /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
-    /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Reversal"/> of <see cref="CreateReversalError"/> instance.</returns>
-    /// <remarks>
-    /// Reverses a card payment by initiating a void or refund depending on the transaction status.
-    /// Reversing an auth-capture <c>card-payment</c> payment with no captures cancels the entire <c>capturableAmount</c>.
-    /// An auth-capture <c>card-payment</c> payment with one final capture is canceled or refunded depending on its processing state.
-    /// Auth-capture <c>card-payment</c> payments with a non-final capture or multiple captures are not supported.
-    /// <para>
-    ///
-    /// Token scopes needed: <c>write:payments</c>.
-    /// </para>
-    /// </remarks>
-    public Task<ApiResult<Reversal, CreateReversalError>> CreateReversalAsResult(CreateReversalRequest request,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default) =>
-        _rawClient.ExecuteResult(
-            _server.Default("/payments/{paymentId}/reversals"),
-            [new TemplateParam("paymentId", request.PaymentId)],
-            [],
-            [
-                new HeaderParam("x-idempotency-key", request.XIdempotencyKey),
-                new HeaderParam("Account-Id", request.AccountId),
-                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
-            ],
-            HttpMethod.Post,
-            JsonRequest.Create(request.Body),
-            JsonResponse.Create<Reversal>(),
-            CreateReversalError.Response,
-            _auth.OAuth2Auth.ForScopes("write:payments"),
-            requestOptions,
-            cancellationToken);
-
-    /// <summary>
     /// Create void
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -394,7 +325,7 @@ public sealed class Payments
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="VoidModel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateVoidError"/> when the server returns an error response.</exception>
     /// <remarks>
-    /// Voids a payment that has not settled yet, so no funds are taken from the source. Once a card payment has settled it can no longer be voided; refund it instead, or use the reversal endpoint, which picks a void or a refund for you. The void may still be <c>pending</c> when this call returns.
+    /// Voids a payment that has not settled yet, so no funds are taken from the source. Once a card payment has settled it can no longer be voided; refund it instead. The void may still be <c>pending</c> when this call returns.
     /// <para>
     /// For a card payment created with manual capture, a void can also release all or part of the authorization before it is captured: set <c>amount</c> in the body for a partial void. Send an empty object to void everything that can still be voided. The <c>x-idempotency-key</c> header is required.
     /// </para>
@@ -403,6 +334,9 @@ public sealed class Payments
     /// </para>
     /// <para>
     /// Errors (400, 404, 409, 422) come back as <c>ErrorDetails</c>.
+    /// </para>
+    /// <para>
+    /// There is no reversal operation. To give a whole card payment back, read it first. While its card result (<c>processingDetails.cardPayment.status</c>) is <c>authorized</c> it has not settled: void it (POST /payments/{paymentId}/voids). Once it is <c>settled</c> or <c>completed</c>, refund it (POST /payments/{paymentId}/refunds). A settled payment can no longer be voided (<c>409</c>). Do not refund a payment that has not settled: a void releases the charge before the customer is ever billed.
     /// </para>
     /// </remarks>
     public Task<VoidModel> CreateVoid(CreateVoidRequest request,
@@ -433,7 +367,7 @@ public sealed class Payments
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidModel"/> of <see cref="CreateVoidError"/> instance.</returns>
     /// <remarks>
-    /// Voids a payment that has not settled yet, so no funds are taken from the source. Once a card payment has settled it can no longer be voided; refund it instead, or use the reversal endpoint, which picks a void or a refund for you. The void may still be <c>pending</c> when this call returns.
+    /// Voids a payment that has not settled yet, so no funds are taken from the source. Once a card payment has settled it can no longer be voided; refund it instead. The void may still be <c>pending</c> when this call returns.
     /// <para>
     /// For a card payment created with manual capture, a void can also release all or part of the authorization before it is captured: set <c>amount</c> in the body for a partial void. Send an empty object to void everything that can still be voided. The <c>x-idempotency-key</c> header is required.
     /// </para>
@@ -442,6 +376,9 @@ public sealed class Payments
     /// </para>
     /// <para>
     /// Errors (400, 404, 409, 422) come back as <c>ErrorDetails</c>.
+    /// </para>
+    /// <para>
+    /// There is no reversal operation. To give a whole card payment back, read it first. While its card result (<c>processingDetails.cardPayment.status</c>) is <c>authorized</c> it has not settled: void it (POST /payments/{paymentId}/voids). Once it is <c>settled</c> or <c>completed</c>, refund it (POST /payments/{paymentId}/refunds). A settled payment can no longer be voided (<c>409</c>). Do not refund a payment that has not settled: a void releases the charge before the customer is ever billed.
     /// </para>
     /// </remarks>
     public Task<ApiResult<VoidModel, CreateVoidError>> CreateVoidAsResult(CreateVoidRequest request,
@@ -868,6 +805,9 @@ public sealed class Payments
     /// <para>
     /// Token scopes needed: <c>read:payments</c>.
     /// </para>
+    /// <para>
+    /// Listed payments are summaries: their <c>source</c> and <c>destination</c> give the payment method type and account but not the payment method ID. Read the payment (GET /payments/{paymentId}) for its payment method IDs.
+    /// </para>
     /// </remarks>
     public Task<IReadOnlyList<Payment>> ListPayments(ListPaymentsRequest request,
         RequestOptions? requestOptions = null,
@@ -928,6 +868,9 @@ public sealed class Payments
     /// </para>
     /// <para>
     /// Token scopes needed: <c>read:payments</c>.
+    /// </para>
+    /// <para>
+    /// Listed payments are summaries: their <c>source</c> and <c>destination</c> give the payment method type and account but not the payment method ID. Read the payment (GET /payments/{paymentId}) for its payment method IDs.
     /// </para>
     /// </remarks>
     public Task<ApiResult<IReadOnlyList<Payment>, ListPaymentsError>> ListPaymentsAsResult(ListPaymentsRequest request,

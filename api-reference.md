@@ -5925,6 +5925,8 @@ endpoint to wait for the new payment methods to be available for use.
 
 Token scopes needed: `write:cards`.
 
+Limits: `holderName` is at most 26 characters (what card networks carry) and `billingAddress.city` at most 24. A longer value is refused with a `422` naming the field; shorten it before sending.
+
 </dd>
 </dl>
 
@@ -6151,6 +6153,8 @@ address will update the information stored on file for the card but will not be 
 Only use this endpoint if you have provided Tremvik with a copy of your PCI attestation of compliance.
 
 Token scopes needed: `write:cards`.
+
+Limits: `holderName` is at most 26 characters (what card networks carry) and `billingAddress.city` at most 24. A longer value is refused with a `422` naming the field; shorten it before sending.
 
 </dd>
 </dl>
@@ -13022,6 +13026,8 @@ Retrieve a list of payment methods associated with a Tremvik account.
 
 Token scopes needed: `read:payment-methods`.
 
+Listed purse payment methods are summaries: their `purse` gives the purse ID but not its `purseType`. To find the account's default purse, list purses with `purseType=default` (GET /purses) and take the payment method whose `purse.purseId` matches, or read the payment method (GET /payment-methods/{paymentMethodId}).
+
 </dd>
 </dl>
 
@@ -13129,6 +13135,8 @@ accessible under this account are omitted from the map.
 
 
 Token scopes needed: `read:payments`.
+
+Listed payments are summaries: their `source` and `destination` give the payment method type and account but not the payment method ID. Read the payment (GET /payments/{paymentId}) for its payment method IDs.
 
 </dd>
 </dl>
@@ -13555,116 +13563,6 @@ else if (result.TryGetError(out var error))
 </details>
 
 <details>
-<summary><code>Task&lt;Reversal&gt; CreateReversal(CreateReversalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Reverses a card payment by initiating a void or refund depending on the transaction status.
-Reversing an auth-capture `card-payment` payment with no captures cancels the entire `capturableAmount`.
-An auth-capture `card-payment` payment with one final capture is canceled or refunded depending on its processing state.
-Auth-capture `card-payment` payments with a non-final capture or multiple captures are not supported.
-
-
-Token scopes needed: `write:payments`.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-```csharp
-try
-{
-    var response = await client.Payments.CreateReversal(new CreateReversalRequest
-    {
-        PaymentId = "some example string",
-        XIdempotencyKey = "some example string",
-        AccountId = "some example string",
-        Body = new CreateReversal(),
-    });
-    // TODO: Handle 'response' of type Reversal
-}
-catch (ApiException<CreateReversalError> ex)
-{
-    if (ex.Error.TryGetGenericError(out var error))
-    {
-        // TODO: Handle 'error' of type GenericError
-    }
-}
-```
-
-</dd>
-</dl>
-
-### Usage as result
-
-<dl>
-<dd>
-
-```csharp
-var result = await client.Payments.CreateReversalAsResult(new CreateReversalRequest
-{
-    PaymentId = "some example string",
-    XIdempotencyKey = "some example string",
-    AccountId = "some example string",
-    Body = new CreateReversal(),
-});
-// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
-if (result.TryGetResponse(out var response))
-{
-    // TODO: Handle 'response' of type Reversal
-}
-else if (result.TryGetError(out var error))
-{
-    if (error.TryGetGenericError(out var payload))
-    {
-        // TODO: Handle 'payload' of type GenericError
-    }
-}
-```
-
-</dd>
-</dl>
-
-### Request
-
-<dl>
-<dd>
-
-<code>[CreateReversalRequest](src/TremvikPaymentsApi/Requests/Payments/CreateReversalRequest.cs)</code>
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**OnSuccess**: <code>[Reversal](src/TremvikPaymentsApi/Models/AnyOf/Reversal.cs)</code>
-
-**OnError**: <code>[ApiException](src/TremvikPaymentsApi/Core/Exceptions/ApiException.cs)&lt;[CreateReversalError](src/TremvikPaymentsApi/Errors/CreateReversalError.cs)&gt;</code>
-
-**AsResult**: <code>Task&lt;ApiResult&lt;Reversal, CreateReversalError&gt;&gt; CreateReversalAsResult(CreateReversalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
 <summary><code>Task&lt;VoidModel&gt; CreateVoid(CreateVoidRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
@@ -13675,13 +13573,15 @@ else if (result.TryGetError(out var error))
 <dl>
 <dd>
 
-Voids a payment that has not settled yet, so no funds are taken from the source. Once a card payment has settled it can no longer be voided; refund it instead, or use the reversal endpoint, which picks a void or a refund for you. The void may still be `pending` when this call returns.
+Voids a payment that has not settled yet, so no funds are taken from the source. Once a card payment has settled it can no longer be voided; refund it instead. The void may still be `pending` when this call returns.
 
 For a card payment created with manual capture, a void can also release all or part of the authorization before it is captured: set `amount` in the body for a partial void. Send an empty object to void everything that can still be voided. The `x-idempotency-key` header is required.
 
 Token scopes needed: `write:payments`.
 
 Errors (400, 404, 409, 422) come back as `ErrorDetails`.
+
+There is no reversal operation. To give a whole card payment back, read it first. While its card result (`processingDetails.cardPayment.status`) is `authorized` it has not settled: void it (POST /payments/{paymentId}/voids). Once it is `settled` or `completed`, refund it (POST /payments/{paymentId}/refunds). A settled payment can no longer be voided (`409`). Do not refund a payment that has not settled: a void releases the charge before the customer is ever billed.
 
 </dd>
 </dl>
@@ -14422,6 +14322,8 @@ For large result sets, use cursor pagination instead of `skip`. When more paymen
 `cursor` cannot be combined with a nonzero `skip`.
 
 Token scopes needed: `read:payments`.
+
+Listed payments are summaries: their `source` and `destination` give the payment method type and account but not the payment method ID. Read the payment (GET /payments/{paymentId}) for its payment method IDs.
 
 </dd>
 </dl>
@@ -16498,6 +16400,8 @@ List the purses associated with a Tremvik account.
 
 Token scopes needed: `read:purses`.
 
+Filter by `purseType=default` to find the purse card payments should go to.
+
 </dd>
 </dl>
 
@@ -17503,7 +17407,7 @@ Refunds all or part of a card payment. Several partial refunds may be made, as l
 
 To have the call wait until the card network answers, send `x-response-mode: network-response`; without it the call returns as soon as the refund is accepted, with its ID.
 
-For a payment that may not have settled yet, the reversal endpoint is the better choice: it voids or refunds, whichever applies.
+There is no reversal operation. To give a whole card payment back, read it first. While its card result (`processingDetails.cardPayment.status`) is `authorized` it has not settled: void it (POST /payments/{paymentId}/voids). Once it is `settled` or `completed`, refund it (POST /payments/{paymentId}/refunds). A settled payment can no longer be voided (`409`). Do not refund a payment that has not settled: a void releases the charge before the customer is ever billed.
 
 Token scopes needed: `write:payments`.
 

@@ -22,7 +22,7 @@ public class DefaultOptions
 
     public class ProductionOptions
     {
-        public string BaseUrl { get; set; } = "{baseUrl}/v2";
+        public string BaseUrl { get; set; } = "{baseUrl}/v3";
         public string BaseUrl2 { get; set; } = "http://127.0.0.1:5400";
     }
 }

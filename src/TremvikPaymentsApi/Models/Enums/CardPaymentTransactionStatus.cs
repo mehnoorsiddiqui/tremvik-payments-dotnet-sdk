@@ -6,6 +6,9 @@ namespace TremvikPaymentsApi.Models.Enums;
 
 /// <summary>
 /// Status of a card payment transaction.
+/// <para>
+/// <c>authorized</c>: the card's issuer approved the charge and it has not settled yet; it can still be voided. <c>settled</c> and <c>completed</c>: the funds were taken.
+/// </para>
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CardPaymentTransactionStatus>))]
 public sealed class CardPaymentTransactionStatus : OpenStringEnum<CardPaymentTransactionStatus>
@@ -16,7 +19,7 @@ public sealed class CardPaymentTransactionStatus : OpenStringEnum<CardPaymentTra
 
     public static readonly CardPaymentTransactionStatus Initiated = new("initiated");
 
-    public static readonly CardPaymentTransactionStatus Confirmed = new("confirmed");
+    public static readonly CardPaymentTransactionStatus Authorized = new("authorized");
 
     public static readonly CardPaymentTransactionStatus Canceled = new("canceled");
 
@@ -29,7 +32,7 @@ public sealed class CardPaymentTransactionStatus : OpenStringEnum<CardPaymentTra
     public static readonly CardPaymentTransactionStatus ClearedExternally = new("cleared-externally");
 
     public TResult Match<TResult>(Func<TResult> onInitiated,
-        Func<TResult> onConfirmed,
+        Func<TResult> onAuthorized,
         Func<TResult> onCanceled,
         Func<TResult> onSettled,
         Func<TResult> onFailed,
@@ -39,7 +42,7 @@ public sealed class CardPaymentTransactionStatus : OpenStringEnum<CardPaymentTra
         this switch
         {
             _ when this == Initiated => onInitiated(),
-            _ when this == Confirmed => onConfirmed(),
+            _ when this == Authorized => onAuthorized(),
             _ when this == Canceled => onCanceled(),
             _ when this == Settled => onSettled(),
             _ when this == Failed => onFailed(),
@@ -49,7 +52,7 @@ public sealed class CardPaymentTransactionStatus : OpenStringEnum<CardPaymentTra
         };
 
     public void Match(Action onInitiated,
-        Action onConfirmed,
+        Action onAuthorized,
         Action onCanceled,
         Action onSettled,
         Action onFailed,
@@ -58,7 +61,7 @@ public sealed class CardPaymentTransactionStatus : OpenStringEnum<CardPaymentTra
         Action<string> otherwise)
     {
         if (this == Initiated) onInitiated();
-        else if (this == Confirmed) onConfirmed();
+        else if (this == Authorized) onAuthorized();
         else if (this == Canceled) onCanceled();
         else if (this == Settled) onSettled();
         else if (this == Failed) onFailed();

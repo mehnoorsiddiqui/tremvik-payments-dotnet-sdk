@@ -6,6 +6,9 @@ namespace TremvikPaymentsApi.Models;
 
 public record PaymentDestination
 {
+    /// <summary>
+    /// ID of the payment method. Present when one payment is read (GET /payments/{paymentId}, or the create answer); left out of payments in a list or a search result.
+    /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("paymentMethodId")]
     public string? PaymentMethodId { get; init; }

@@ -118,7 +118,7 @@ public sealed class Refunds
     /// To have the call wait until the card network answers, send <c>x-response-mode: network-response</c>; without it the call returns as soon as the refund is accepted, with its ID.
     /// </para>
     /// <para>
-    /// For a payment that may not have settled yet, the reversal endpoint is the better choice: it voids or refunds, whichever applies.
+    /// There is no reversal operation. To give a whole card payment back, read it first. While its card result (<c>processingDetails.cardPayment.status</c>) is <c>authorized</c> it has not settled: void it (POST /payments/{paymentId}/voids). Once it is <c>settled</c> or <c>completed</c>, refund it (POST /payments/{paymentId}/refunds). A settled payment can no longer be voided (<c>409</c>). Do not refund a payment that has not settled: a void releases the charge before the customer is ever billed.
     /// </para>
     /// <para>
     /// Token scopes needed: <c>write:payments</c>.
@@ -164,7 +164,7 @@ public sealed class Refunds
     /// To have the call wait until the card network answers, send <c>x-response-mode: network-response</c>; without it the call returns as soon as the refund is accepted, with its ID.
     /// </para>
     /// <para>
-    /// For a payment that may not have settled yet, the reversal endpoint is the better choice: it voids or refunds, whichever applies.
+    /// There is no reversal operation. To give a whole card payment back, read it first. While its card result (<c>processingDetails.cardPayment.status</c>) is <c>authorized</c> it has not settled: void it (POST /payments/{paymentId}/voids). Once it is <c>settled</c> or <c>completed</c>, refund it (POST /payments/{paymentId}/refunds). A settled payment can no longer be voided (<c>409</c>). Do not refund a payment that has not settled: a void releases the charge before the customer is ever billed.
     /// </para>
     /// <para>
     /// Token scopes needed: <c>write:payments</c>.

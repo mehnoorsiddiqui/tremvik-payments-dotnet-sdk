@@ -247,6 +247,9 @@ public sealed class Cards
     /// <para>
     /// Token scopes needed: <c>write:cards</c>.
     /// </para>
+    /// <para>
+    /// Limits: <c>holderName</c> is at most 26 characters (what card networks carry) and <c>billingAddress.city</c> at most 24. A longer value is refused with a <c>422</c> naming the field; shorten it before sending.
+    /// </para>
     /// </remarks>
     public Task<Card> LinkCard(LinkCardRequest request,
         RequestOptions? requestOptions = null,
@@ -297,6 +300,9 @@ public sealed class Cards
     /// </para>
     /// <para>
     /// Token scopes needed: <c>write:cards</c>.
+    /// </para>
+    /// <para>
+    /// Limits: <c>holderName</c> is at most 26 characters (what card networks carry) and <c>billingAddress.city</c> at most 24. A longer value is refused with a <c>422</c> naming the field; shorten it before sending.
     /// </para>
     /// </remarks>
     public Task<ApiResult<Card, LinkCardApiError>> LinkCardAsResult(LinkCardRequest request,
@@ -418,6 +424,9 @@ public sealed class Cards
     /// <para>
     /// Token scopes needed: <c>write:cards</c>.
     /// </para>
+    /// <para>
+    /// Limits: <c>holderName</c> is at most 26 characters (what card networks carry) and <c>billingAddress.city</c> at most 24. A longer value is refused with a <c>422</c> naming the field; shorten it before sending.
+    /// </para>
     /// </remarks>
     public Task<Card> UpdateCard(UpdateCardRequest request,
         RequestOptions? requestOptions = null,
@@ -457,6 +466,9 @@ public sealed class Cards
     /// </para>
     /// <para>
     /// Token scopes needed: <c>write:cards</c>.
+    /// </para>
+    /// <para>
+    /// Limits: <c>holderName</c> is at most 26 characters (what card networks carry) and <c>billingAddress.city</c> at most 24. A longer value is refused with a <c>422</c> naming the field; shorten it before sending.
     /// </para>
     /// </remarks>
     public Task<ApiResult<Card, UpdateCardApiError>> UpdateCardAsResult(UpdateCardRequest request,

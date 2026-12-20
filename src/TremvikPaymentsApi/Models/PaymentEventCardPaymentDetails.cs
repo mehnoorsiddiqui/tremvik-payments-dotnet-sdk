@@ -9,6 +9,9 @@ public record PaymentEventCardPaymentDetails
 {
     /// <summary>
     /// Status of a card payment transaction.
+    /// <para>
+    /// <c>authorized</c>: the card's issuer approved the charge and it has not settled yet; it can still be voided. <c>settled</c> and <c>completed</c>: the funds were taken.
+    /// </para>
     /// </summary>
     [JsonPropertyName("status")]
     public required CardPaymentTransactionStatus Status

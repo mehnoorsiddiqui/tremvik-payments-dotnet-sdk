@@ -5,6 +5,9 @@ using TremvikPaymentsApi.Models.Enums;
 
 namespace TremvikPaymentsApi.Models;
 
+/// <summary>
+/// The purse a <c>tremvik-purse</c> payment method moves money to or from. <c>purseType</c> is given when one payment method is read and left out of the payment-method list.
+/// </summary>
 public record PaymentMethodsPurse
 {
     [JsonPropertyName("purseId")]
@@ -27,12 +30,9 @@ public record PaymentMethodsPurse
     ///   - <c>general</c>: An additional, user-defined purse created via API or Dashboard.
     ///   - <c>card-program</c>: The system-generated purse automatically created when an account is granted the card-program feature.
     /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("purseType")]
-    public required PurseType PurseType
-    {
-        get;
-        init => field = value ?? throw new ArgumentNullException(nameof(value));
-    }
+    public PurseType? PurseType { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

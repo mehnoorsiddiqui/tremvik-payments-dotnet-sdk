@@ -27,7 +27,7 @@ public record AmountDecimal
     /// For example, $12.987654321 is '12.987654321'.
     /// </para>
     /// <para>
-    /// When you send an amount to create a payment, refund, capture or reversal, at most 2 decimal places are accepted; an amount with more is refused with a validation error. Amounts the API reports, such as fees, can carry more.
+    /// When you send an amount to create a payment, refund or capture, at most 2 decimal places are accepted; an amount with more is refused with a validation error. Amounts the API reports, such as fees, can carry more.
     /// </para>
     /// </summary>
     [JsonPropertyName("valueDecimal")]

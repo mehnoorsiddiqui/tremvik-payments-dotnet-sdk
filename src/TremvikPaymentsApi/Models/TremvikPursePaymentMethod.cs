@@ -20,6 +20,9 @@ public record TremvikPursePaymentMethod
     [JsonPropertyName("paymentMethodType")]
     public string PaymentMethodType { get; private init; } = "tremvik-purse";
 
+    /// <summary>
+    /// The purse a <c>tremvik-purse</c> payment method moves money to or from. <c>purseType</c> is given when one payment method is read and left out of the payment-method list.
+    /// </summary>
     [JsonPropertyName("purse")]
     public required PaymentMethodsPurse Purse
     {
