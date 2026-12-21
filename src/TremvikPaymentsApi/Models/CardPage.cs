@@ -8,6 +8,9 @@ namespace TremvikPaymentsApi.Models;
 
 /// <summary>
 /// One page of Card items.
+/// <para>
+/// The next page's URL is in the answer's <c>Link</c> header.
+/// </para>
 /// </summary>
 public record CardPage
 {
@@ -21,13 +24,6 @@ public record CardPage
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
-    /// <summary>
-    /// Pass as <c>cursor</c> to get the next page; null after the last page.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("nextCursor")]
-    public string? NextCursor { get; init; }
-
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
 
@@ -40,7 +36,6 @@ public record CardPage
             return false;
 
         return Items.ValueEquals(other.Items)
-            && NextCursor.ValueEquals(other.NextCursor)
             && AdditionalProperties.ValueEquals(other.AdditionalProperties);
     }
 
@@ -49,7 +44,6 @@ public record CardPage
         var hash = new HashCode();
         hash.Add(EqualityContract);
         hash.AddValue(Items);
-        hash.AddValue(NextCursor);
         hash.AddValue(AdditionalProperties);
 
         return hash.ToHashCode();

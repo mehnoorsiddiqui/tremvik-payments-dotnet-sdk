@@ -8,6 +8,9 @@ using TremvikPaymentsApi.Models.Enums;
 
 namespace TremvikPaymentsApi.Models;
 
+/// <summary>
+/// Renamed in this version: <c>displayName</c> is <c>accountName</c>, and the timestamps end in <c>At</c> (<c>createdAt</c>, <c>updatedAt</c>, <c>disconnectedAt</c>).
+/// </summary>
 public record Account
 {
     /// <summary>
@@ -43,9 +46,9 @@ public record Account
     /// <summary>
     /// The name shown for the account: a business's trading name or a person's full name.
     /// </summary>
-    [JsonPropertyName("displayName")]
+    [JsonPropertyName("accountName")]
     [MaxLength(64)]
-    public required string DisplayName
+    public required string AccountName
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));
@@ -117,15 +120,15 @@ public record Account
     [JsonPropertyName("settings")]
     public Settings? Settings { get; init; }
 
-    [JsonPropertyName("createdOn")]
-    public required DateTimeOffset CreatedOn { get; init; }
+    [JsonPropertyName("createdAt")]
+    public required DateTimeOffset CreatedAt { get; init; }
 
-    [JsonPropertyName("updatedOn")]
-    public required DateTimeOffset UpdatedOn { get; init; }
+    [JsonPropertyName("updatedAt")]
+    public required DateTimeOffset UpdatedAt { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("disconnectedOn")]
-    public DateTimeOffset? DisconnectedOn { get; init; }
+    [JsonPropertyName("disconnectedAt")]
+    public DateTimeOffset? DisconnectedAt { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
@@ -141,7 +144,7 @@ public record Account
         return AccountId.ValueEquals(other.AccountId)
             && Mode.ValueEquals(other.Mode)
             && AccountType.ValueEquals(other.AccountType)
-            && DisplayName.ValueEquals(other.DisplayName)
+            && AccountName.ValueEquals(other.AccountName)
             && Profile.ValueEquals(other.Profile)
             && Metadata.ValueEquals(other.Metadata)
             && ServiceAgreement.ValueEquals(other.ServiceAgreement)
@@ -150,9 +153,9 @@ public record Account
             && ForeignId.ValueEquals(other.ForeignId)
             && CustomerSupport.ValueEquals(other.CustomerSupport)
             && Settings.ValueEquals(other.Settings)
-            && CreatedOn.ValueEquals(other.CreatedOn)
-            && UpdatedOn.ValueEquals(other.UpdatedOn)
-            && DisconnectedOn.ValueEquals(other.DisconnectedOn)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && DisconnectedAt.ValueEquals(other.DisconnectedAt)
             && AdditionalProperties.ValueEquals(other.AdditionalProperties);
     }
 
@@ -163,7 +166,7 @@ public record Account
         hash.AddValue(AccountId);
         hash.AddValue(Mode);
         hash.AddValue(AccountType);
-        hash.AddValue(DisplayName);
+        hash.AddValue(AccountName);
         hash.AddValue(Profile);
         hash.AddValue(Metadata);
         hash.AddValue(ServiceAgreement);
@@ -172,9 +175,9 @@ public record Account
         hash.AddValue(ForeignId);
         hash.AddValue(CustomerSupport);
         hash.AddValue(Settings);
-        hash.AddValue(CreatedOn);
-        hash.AddValue(UpdatedOn);
-        hash.AddValue(DisconnectedOn);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(DisconnectedAt);
         hash.AddValue(AdditionalProperties);
 
         return hash.ToHashCode();

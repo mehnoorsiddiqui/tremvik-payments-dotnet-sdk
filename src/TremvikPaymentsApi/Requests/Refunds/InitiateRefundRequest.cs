@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using TremvikPaymentsApi.Models;
 using TremvikPaymentsApi.Models.Enums;
 
@@ -29,5 +30,22 @@ public sealed record InitiateRefundRequest
     /// </summary>
     public PaymentResponseMode? XResponseMode { get; init; }
 
-    public required CreateRefund Body { get; init; }
+    /// <summary>
+    /// How much to refund, as a decimal amount. It cannot be more than what is still refundable on the payment. Leave it out (send an empty object) to refund the whole payment.
+    /// <para>
+    /// At most 2 decimal places (for example <c>12.50</c>): an amount with more is refused with a validation error.
+    /// </para>
+    /// </summary>
+    public AmountDecimal? Amount { get; init; }
+
+    /// <summary>
+    /// ID of the capture to refund. This field is only relevant for an auth-capture <c>card-payment</c> payment.
+    /// </summary>
+    [MaxLength(36)]
+    public string? CaptureId { get; init; }
+
+    /// <summary>
+    /// Breakdown of the refunded amount.
+    /// </summary>
+    public RefundAmountDetails? AmountDetails { get; init; }
 }

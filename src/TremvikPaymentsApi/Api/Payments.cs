@@ -338,6 +338,9 @@ public sealed class Payments
     /// <para>
     /// There is no reversal operation. To give a whole card payment back, read it first. While its card result (<c>processingDetails.cardPayment.status</c>) is <c>authorized</c> it has not settled: void it (POST /payments/{paymentId}/voids). Once it is <c>settled</c> or <c>completed</c>, refund it (POST /payments/{paymentId}/refunds). A settled payment can no longer be voided (<c>409</c>). Do not refund a payment that has not settled: a void releases the charge before the customer is ever billed.
     /// </para>
+    /// <para>
+    /// Send the <c>Tremvik-Release: 2026-12</c> header. A void without it, or with another value, is refused with a <c>400</c> and nothing is voided.
+    /// </para>
     /// </remarks>
     public Task<VoidModel> CreateVoid(CreateVoidRequest request,
         RequestOptions? requestOptions = null,
@@ -348,6 +351,7 @@ public sealed class Payments
             [],
             [
                 new HeaderParam("x-idempotency-key", request.XIdempotencyKey),
+                new HeaderParam("Tremvik-Release", request.TremvikRelease),
                 new HeaderParam("Account-Id", request.AccountId),
                 new HeaderParam("Idempotency-Key", Guid.NewGuid()),
             ],
@@ -380,6 +384,9 @@ public sealed class Payments
     /// <para>
     /// There is no reversal operation. To give a whole card payment back, read it first. While its card result (<c>processingDetails.cardPayment.status</c>) is <c>authorized</c> it has not settled: void it (POST /payments/{paymentId}/voids). Once it is <c>settled</c> or <c>completed</c>, refund it (POST /payments/{paymentId}/refunds). A settled payment can no longer be voided (<c>409</c>). Do not refund a payment that has not settled: a void releases the charge before the customer is ever billed.
     /// </para>
+    /// <para>
+    /// Send the <c>Tremvik-Release: 2026-12</c> header. A void without it, or with another value, is refused with a <c>400</c> and nothing is voided.
+    /// </para>
     /// </remarks>
     public Task<ApiResult<VoidModel, CreateVoidError>> CreateVoidAsResult(CreateVoidRequest request,
         RequestOptions? requestOptions = null,
@@ -390,6 +397,7 @@ public sealed class Payments
             [],
             [
                 new HeaderParam("x-idempotency-key", request.XIdempotencyKey),
+                new HeaderParam("Tremvik-Release", request.TremvikRelease),
                 new HeaderParam("Account-Id", request.AccountId),
                 new HeaderParam("Idempotency-Key", Guid.NewGuid()),
             ],

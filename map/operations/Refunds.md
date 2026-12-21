@@ -27,7 +27,7 @@ Accessor: `client.Refunds` · Source: `src/TremvikPaymentsApi/Api/Refunds.cs` ·
 
 - **Auth**: `options.OAuth2Auth` (scopes: `write:payments`)
 - **Signature**: `InitiateRefund(InitiateRefundRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-  - required: `PaymentId`, `XIdempotencyKey`, `AccountId`, `Body`
+  - required: `PaymentId`, `XIdempotencyKey`, `AccountId`
 - **Returns**: `CreateRefundResponse`
 - **Result**: `Task<ApiResult<CreateRefundResponse, InitiateRefundError>> InitiateRefundAsResult(InitiateRefundRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<InitiateRefundError>` — **Case A (typed)**
@@ -37,7 +37,8 @@ Accessor: `client.Refunds` · Source: `src/TremvikPaymentsApi/Api/Refunds.cs` ·
 | --- | --- |
 | `InitiateRefundRequest` | `src/TremvikPaymentsApi/Requests/Refunds/InitiateRefundRequest.cs` |
 | `PaymentResponseMode` | `src/TremvikPaymentsApi/Models/Enums/PaymentResponseMode.cs` |
-| `CreateRefund` | `src/TremvikPaymentsApi/Models/CreateRefund.cs` |
+| `AmountDecimal` | `src/TremvikPaymentsApi/Models/AmountDecimal.cs` |
+| `RefundAmountDetails` | `src/TremvikPaymentsApi/Models/RefundAmountDetails.cs` |
 | `CreateRefundResponse` | `src/TremvikPaymentsApi/Models/AnyOf/CreateRefundResponse.cs` |
 | `InitiateRefundError` | `src/TremvikPaymentsApi/Errors/InitiateRefundError.cs` |
 | `ErrorDetails` | `src/TremvikPaymentsApi/Models/ErrorDetails.cs` |

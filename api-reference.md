@@ -6047,7 +6047,7 @@ List all the active cards associated with a Tremvik account.
 
 Token scopes needed: `read:cards`.
 
-Returns one page at a time: pass the page's `nextCursor` as `cursor` to get the next one.
+Returns one page at a time. The next page's URL is in the answer's `Link` header, as `<url>; rel="next"`; there is no `Link` header after the last page. The page body has no cursor: follow the link as it is.
 
 </dd>
 </dl>
@@ -7003,7 +7003,9 @@ Returns the list of disputes.
 
 Token scopes needed: `read:payments`.
 
-Returns one page at a time: pass the page's `nextCursor` as `cursor` to get the next one.
+Returns one page at a time. The next page's URL is in the answer's `Link` header, as `<url>; rel="next"`; there is no `Link` header after the last page. The page body has no cursor: follow the link as it is.
+
+Filters go in one `filter` object, sent as bracketed query keys: `filter[paymentIds]=<payment ID>&filter[status]=response-needed`. For several values, repeat the key or separate the values with commas. A filter sent under its bare name (`paymentIds=`) is refused with a `400`.
 
 </dd>
 </dl>
@@ -13583,6 +13585,8 @@ Errors (400, 404, 409, 422) come back as `ErrorDetails`.
 
 There is no reversal operation. To give a whole card payment back, read it first. While its card result (`processingDetails.cardPayment.status`) is `authorized` it has not settled: void it (POST /payments/{paymentId}/voids). Once it is `settled` or `completed`, refund it (POST /payments/{paymentId}/refunds). A settled payment can no longer be voided (`409`). Do not refund a payment that has not settled: a void releases the charge before the customer is ever billed.
 
+Send the `Tremvik-Release: 2026-12` header. A void without it, or with another value, is refused with a `400` and nothing is voided.
+
 </dd>
 </dl>
 
@@ -13598,6 +13602,7 @@ try
     {
         PaymentId = "some example string",
         XIdempotencyKey = "some example string",
+        TremvikRelease = "2026-12",
         AccountId = "some example string",
         Body = new CreateVoid { Amount = new AmountDecimal { Currency = "USD", ValueDecimal = "25.00" } },
     });
@@ -13625,6 +13630,7 @@ var result = await client.Payments.CreateVoidAsResult(new CreateVoidRequest
 {
     PaymentId = "some example string",
     XIdempotencyKey = "some example string",
+    TremvikRelease = "2026-12",
     AccountId = "some example string",
     Body = new CreateVoid { Amount = new AmountDecimal { Currency = "USD", ValueDecimal = "25.00" } },
 });
@@ -17415,6 +17421,8 @@ Part of the Refunds client.
 
 Errors (400, 404, 409, 422) come back as `ErrorDetails`.
 
+The body is form-encoded (`Content-Type: application/x-www-form-urlencoded`), with an object's fields as bracketed keys: `amount[currency]=USD&amount[valueDecimal]=5.00`. To refund the whole payment, send no fields. A JSON body is refused with a `415`.
+
 </dd>
 </dl>
 
@@ -17431,7 +17439,7 @@ try
         PaymentId = "some example string",
         XIdempotencyKey = "some example string",
         AccountId = "some example string",
-        Body = new CreateRefund(),
+        Amount = new AmountDecimal { Currency = "USD", ValueDecimal = "12.50" },
     });
     // TODO: Handle 'response' of type CreateRefundResponse
 }
@@ -17458,7 +17466,7 @@ var result = await client.Refunds.InitiateRefundAsResult(new InitiateRefundReque
     PaymentId = "some example string",
     XIdempotencyKey = "some example string",
     AccountId = "some example string",
-    Body = new CreateRefund(),
+    Amount = new AmountDecimal { Currency = "USD", ValueDecimal = "12.50" },
 });
 // TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
 if (result.TryGetResponse(out var response))

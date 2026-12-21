@@ -107,17 +107,17 @@ Accessor: `client.Disputes` · Source: `src/TremvikPaymentsApi/Api/Disputes.cs` 
 - **Auth**: `options.OAuth2Auth` (scopes: `read:payments`)
 - **Signature**: `ListDisputes(ListDisputesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
-- **Query params (wire ← C#)**: `startDateTime` ← `StartDateTime`, `endDateTime` ← `EndDateTime`, `respondStartDateTime` ← `RespondStartDateTime`, `respondEndDateTime` ← `RespondEndDateTime`, `status` ← `Status`, `merchantAccountId` ← `MerchantAccountId`, `cardholderAccountId` ← `CardholderAccountId`, `disputeIds` ← `DisputeIds` (comma-separated), `paymentIds` ← `PaymentIds` (comma-separated), `orderBy` ← `OrderBy`, `cursor` ← `Cursor`, `limit` ← `Limit`
+- **Query params (wire ← C#)**: `filter` ← `Filter`, `orderBy` ← `OrderBy`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `Pageable<DisputePage, Dispute>`
 - **Result**: `Pageable<ApiResult<DisputePage, ListDisputesError>, Dispute> ListDisputesAsResult(ListDisputesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDisputesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetGenericError([NotNullWhen(true)] out GenericError? value)` [400, 409] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 403, 429, 500, 504] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
-- **Pagination**: cursor-based via `Pageable` — `Cursor`
+- **Pagination**: link-based via `Pageable` — next-page URL from the response
 
 | Type | Source |
 | --- | --- |
 | `ListDisputesRequest` | `src/TremvikPaymentsApi/Requests/Disputes/ListDisputesRequest.cs` |
-| `DisputeStatus` | `src/TremvikPaymentsApi/Models/Enums/DisputeStatus.cs` |
+| `DisputeFilter` | `src/TremvikPaymentsApi/Models/DisputeFilter.cs` |
 | `DisputePage` | `src/TremvikPaymentsApi/Models/DisputePage.cs` |
 | `ListDisputesError` | `src/TremvikPaymentsApi/Errors/ListDisputesError.cs` |
 | `GenericError` | `src/TremvikPaymentsApi/Models/GenericError.cs` |

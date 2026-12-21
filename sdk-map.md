@@ -9,7 +9,7 @@
 | SDK display name | Tremvik Payments API |
 | Root namespace | `TremvikPaymentsApi` |
 | Target frameworks | `net10.0`, `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
-| API spec version | `3.0.0` |
+| API spec version | `3.1.0` |
 | Generator | APIMatic |
 
 Staleness check: the API spec version above changes when the SDK is regenerated from a new spec. If a lookup here fails to compile, trust the compiler and re-read the source file named in the row.
@@ -230,7 +230,7 @@ Each links to a sub-page with one row per operation: signature, the request reco
 
 | Group | Count | Directory (file = `<TypeName>.cs`) |
 | --- | --- | --- |
-| Records (plain `record` data models) | 754 | `src/TremvikPaymentsApi/Models/` |
+| Records (plain `record` data models) | 755 | `src/TremvikPaymentsApi/Models/` |
 | Unions (`OneOf`) — variant factories + `TryGet…` + `Match` | 2 | `src/TremvikPaymentsApi/Models/OneOf/` |
 | Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 6 | `src/TremvikPaymentsApi/Models/AnyOf/` |
 | Compositions (`AllOf`) — constituent types as `required` properties | 6 | `src/TremvikPaymentsApi/Models/AllOf/` |
@@ -258,7 +258,7 @@ Namespaces by content type (add `using` accordingly):
 
 ## Servers & auth
 
-**OAuth2 (client credentials).** Set `options.OAuth2Auth` with your client id and secret; tokens are fetched from `{baseUrl}/v3/auth/token`. OAuth 2.0 client credentials. Exchange your client id and secret for an access token at the token operation, asking for the scopes you need; send the token as a bearer token. Each operation lists the scopes it needs.
+**OAuth2 (client credentials).** Set `options.OAuth2Auth` with your client id and secret; tokens are fetched from `{baseUrl}/v3.1/auth/token`. OAuth 2.0 client credentials. Exchange your client id and secret for an access token at the token operation, asking for the scopes you need; send the token as a bearer token. Each operation lists the scopes it needs.
 
 Operation blocks name their credential in an **Auth** bullet; an operation whose spec declares no scheme carries no such bullet.
 
@@ -279,7 +279,7 @@ A required credential you never configured fails the call with `AuthSchemeExcept
 
 | Group | `Production` base URL | Override point |
 | --- | --- | --- |
-| `Default` | `{baseUrl}/v3` | `options.Server.Default.Production.BaseUrl` |
+| `Default` | `{baseUrl}/v3.1` | `options.Server.Default.Production.BaseUrl` |
 
 `Default` · `Production` template variables: `{baseUrl}` defaults to `"http://127.0.0.1:5400"` — override `options.Server.Default.Production.BaseUrl2`.
 

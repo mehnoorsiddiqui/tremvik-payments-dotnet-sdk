@@ -129,6 +129,9 @@ public sealed class Refunds
     /// <para>
     /// Errors (400, 404, 409, 422) come back as <c>ErrorDetails</c>.
     /// </para>
+    /// <para>
+    /// The body is form-encoded (<c>Content-Type: application/x-www-form-urlencoded</c>), with an object's fields as bracketed keys: <c>amount[currency]=USD&amp;amount[valueDecimal]=5.00</c>. To refund the whole payment, send no fields. A JSON body is refused with a <c>415</c>.
+    /// </para>
     /// </remarks>
     public Task<CreateRefundResponse> InitiateRefund(InitiateRefundRequest request,
         RequestOptions? requestOptions = null,
@@ -144,7 +147,10 @@ public sealed class Refunds
                 new HeaderParam("Idempotency-Key", Guid.NewGuid()),
             ],
             HttpMethod.Post,
-            JsonRequest.Create(request.Body),
+            FormUrlEncodedRequest.Create(
+                new Param("amount", request.Amount),
+                new Param("captureId", request.CaptureId),
+                new Param("amountDetails", request.AmountDetails)),
             JsonResponse.Create<CreateRefundResponse>(),
             InitiateRefundError.Response,
             _auth.OAuth2Auth.ForScopes("write:payments"),
@@ -175,6 +181,9 @@ public sealed class Refunds
     /// <para>
     /// Errors (400, 404, 409, 422) come back as <c>ErrorDetails</c>.
     /// </para>
+    /// <para>
+    /// The body is form-encoded (<c>Content-Type: application/x-www-form-urlencoded</c>), with an object's fields as bracketed keys: <c>amount[currency]=USD&amp;amount[valueDecimal]=5.00</c>. To refund the whole payment, send no fields. A JSON body is refused with a <c>415</c>.
+    /// </para>
     /// </remarks>
     public Task<ApiResult<CreateRefundResponse, InitiateRefundError>> InitiateRefundAsResult(InitiateRefundRequest request,
         RequestOptions? requestOptions = null,
@@ -190,7 +199,10 @@ public sealed class Refunds
                 new HeaderParam("Idempotency-Key", Guid.NewGuid()),
             ],
             HttpMethod.Post,
-            JsonRequest.Create(request.Body),
+            FormUrlEncodedRequest.Create(
+                new Param("amount", request.Amount),
+                new Param("captureId", request.CaptureId),
+                new Param("amountDetails", request.AmountDetails)),
             JsonResponse.Create<CreateRefundResponse>(),
             InitiateRefundError.Response,
             _auth.OAuth2Auth.ForScopes("write:payments"),

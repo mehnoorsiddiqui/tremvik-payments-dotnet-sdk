@@ -23,9 +23,9 @@ public sealed class TremvikPaymentsApiClient
         var templateParamsFactory = new TemplateParamsFactory([]);
         var urlFactory = new UriFactory(queryParameterFactory, templateParamsFactory);
         var headersFactory = new HeadersFactory([
-            new HeaderParam("User-Agent", "TremvikPaymentsApiClient/3.0.0 CSharp"),
+            new HeaderParam("User-Agent", "TremvikPaymentsApiClient/3.1.0 CSharp"),
             new HeaderParam("X-APIMatic-Lang", "CSharp"),
-            new HeaderParam("X-APIMatic-Package-Version", "3.0.0"),
+            new HeaderParam("X-APIMatic-Package-Version", "3.1.0"),
             new HeaderParam("X-APIMatic-Gen-Version", "4.0.0"),
             new HeaderParam("X-APIMatic-OS", RuntimeEnvironment.Os),
             new HeaderParam("X-APIMatic-Runtime", RuntimeEnvironment.Runtime),

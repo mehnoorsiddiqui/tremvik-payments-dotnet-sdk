@@ -438,31 +438,29 @@ public sealed class Disputes
     /// Token scopes needed: <c>read:payments</c>.
     /// </para>
     /// <para>
-    /// Returns one page at a time: pass the page's <c>nextCursor</c> as <c>cursor</c> to get the next one.
+    /// Returns one page at a time. The next page's URL is in the answer's <c>Link</c> header, as <c>&lt;url&gt;; rel="next"</c>; there is no <c>Link</c> header after the last page. The page body has no cursor: follow the link as it is.
+    /// </para>
+    /// <para>
+    /// Filters go in one <c>filter</c> object, sent as bracketed query keys: <c>filter[paymentIds]=&lt;payment ID&gt;&amp;filter[status]=response-needed</c>. For several values, repeat the key or separate the values with commas. A filter sent under its bare name (<c>paymentIds=</c>) is refused with a <c>400</c>.
     /// </para>
     /// </remarks>
     public Pageable<DisputePage, Dispute> ListDisputes(ListDisputesRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.ExecutePaged(
-            CursorState.Create<DisputePage>(request.Cursor, (response, _) => response.NextCursor),
-            state => new ApiRequest(
+            LinkState.Create<DisputePage>(
                 _server.Default("/disputes"),
-                [],
                 [
-                    new Param("startDateTime", request.StartDateTime?.ToIso8601()),
-                    new Param("endDateTime", request.EndDateTime?.ToIso8601()),
-                    new Param("respondStartDateTime", request.RespondStartDateTime?.ToIso8601()),
-                    new Param("respondEndDateTime", request.RespondEndDateTime?.ToIso8601()),
-                    new Param("status", request.Status),
-                    new Param("merchantAccountId", request.MerchantAccountId),
-                    new Param("cardholderAccountId", request.CardholderAccountId),
-                    new Param("disputeIds", request.DisputeIds, SerializationFormat.Csv),
-                    new Param("paymentIds", request.PaymentIds, SerializationFormat.Csv),
+                    new Param("filter", request.Filter),
                     new Param("orderBy", request.OrderBy),
-                    new Param("cursor", state.Cursor),
+                    new Param("cursor", request.Cursor),
                     new Param("limit", request.Limit),
                 ],
+                (_, headers) => headers.GetLinkHeaderUrl("Link", "next")),
+            state => new ApiRequest(
+                state.Url,
+                [],
+                state.Query,
                 [new HeaderParam("Account-Id", request.AccountId)],
                 HttpMethod.Get,
                 EmptyBody.Instance,
@@ -488,31 +486,29 @@ public sealed class Disputes
     /// Token scopes needed: <c>read:payments</c>.
     /// </para>
     /// <para>
-    /// Returns one page at a time: pass the page's <c>nextCursor</c> as <c>cursor</c> to get the next one.
+    /// Returns one page at a time. The next page's URL is in the answer's <c>Link</c> header, as <c>&lt;url&gt;; rel="next"</c>; there is no <c>Link</c> header after the last page. The page body has no cursor: follow the link as it is.
+    /// </para>
+    /// <para>
+    /// Filters go in one <c>filter</c> object, sent as bracketed query keys: <c>filter[paymentIds]=&lt;payment ID&gt;&amp;filter[status]=response-needed</c>. For several values, repeat the key or separate the values with commas. A filter sent under its bare name (<c>paymentIds=</c>) is refused with a <c>400</c>.
     /// </para>
     /// </remarks>
     public Pageable<ApiResult<DisputePage, ListDisputesError>, Dispute> ListDisputesAsResult(ListDisputesRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.ExecutePagedResult(
-            CursorState.Create<DisputePage>(request.Cursor, (response, _) => response.NextCursor),
-            state => new ApiRequest(
+            LinkState.Create<DisputePage>(
                 _server.Default("/disputes"),
-                [],
                 [
-                    new Param("startDateTime", request.StartDateTime?.ToIso8601()),
-                    new Param("endDateTime", request.EndDateTime?.ToIso8601()),
-                    new Param("respondStartDateTime", request.RespondStartDateTime?.ToIso8601()),
-                    new Param("respondEndDateTime", request.RespondEndDateTime?.ToIso8601()),
-                    new Param("status", request.Status),
-                    new Param("merchantAccountId", request.MerchantAccountId),
-                    new Param("cardholderAccountId", request.CardholderAccountId),
-                    new Param("disputeIds", request.DisputeIds, SerializationFormat.Csv),
-                    new Param("paymentIds", request.PaymentIds, SerializationFormat.Csv),
+                    new Param("filter", request.Filter),
                     new Param("orderBy", request.OrderBy),
-                    new Param("cursor", state.Cursor),
+                    new Param("cursor", request.Cursor),
                     new Param("limit", request.Limit),
                 ],
+                (_, headers) => headers.GetLinkHeaderUrl("Link", "next")),
+            state => new ApiRequest(
+                state.Url,
+                [],
+                state.Query,
                 [new HeaderParam("Account-Id", request.AccountId)],
                 HttpMethod.Get,
                 EmptyBody.Instance,

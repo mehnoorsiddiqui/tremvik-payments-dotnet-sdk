@@ -8,7 +8,7 @@ namespace TremvikPaymentsApi.Requests.Cards;
 public sealed record ListCardsRequest
 {
     /// <summary>
-    /// Where to continue: the <c>nextCursor</c> of the previous page. Leave it out for the first page.
+    /// Where to continue. Do not build it: it is part of the <c>next</c> link in the previous page's <c>Link</c> header. Leave it out for the first page.
     /// </summary>
     public string? Cursor { get; init; }
 

@@ -88,7 +88,7 @@ Accessor: `client.Cards` · Source: `src/TremvikPaymentsApi/Api/Cards.cs` · 6 o
 - **Result**: `Pageable<ApiResult<CardPage, ListCardsError>, Card> ListCardsAsResult(ListCardsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCardsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 403, 429, 500, 504] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
-- **Pagination**: cursor-based via `Pageable` — `Cursor`
+- **Pagination**: link-based via `Pageable` — next-page URL from the response
 
 | Type | Source |
 | --- | --- |

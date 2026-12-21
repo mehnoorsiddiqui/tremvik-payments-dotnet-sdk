@@ -1,7 +1,5 @@
-using System;
-using System.Collections.Generic;
 using TremvikPaymentsApi.Core.Validation.Attributes;
-using TremvikPaymentsApi.Models.Enums;
+using TremvikPaymentsApi.Models;
 
 namespace TremvikPaymentsApi.Requests.Disputes;
 
@@ -11,54 +9,14 @@ namespace TremvikPaymentsApi.Requests.Disputes;
 public sealed record ListDisputesRequest
 {
     /// <summary>
-    /// Optional date-time parameter to filter all disputes created on and after the provided date and time.
+    /// Which disputes to list. Each property is one filter, sent as <c>filter[&lt;property&gt;]=&lt;value&gt;</c> (OpenAPI <c>style: deepObject</c>).
     /// </summary>
-    public DateTimeOffset? StartDateTime { get; init; }
-
-    /// <summary>
-    /// Optional date-time parameter to filter all disputes created on and before the provided date and time.
-    /// </summary>
-    public DateTimeOffset? EndDateTime { get; init; }
-
-    /// <summary>
-    /// Optional date-time which exclusively filters all disputes with respond by before this date-time.
-    /// </summary>
-    public DateTimeOffset? RespondStartDateTime { get; init; }
-
-    /// <summary>
-    /// Optional date-time which exclusively filters all disputes with respond by before this date-time.
-    /// </summary>
-    public DateTimeOffset? RespondEndDateTime { get; init; }
-
-    /// <summary>
-    /// Optional dispute status by which to filter the disputes.
-    /// </summary>
-    public DisputeStatus? Status { get; init; }
-
-    /// <summary>
-    /// Optional parameter to filter by merchant account ID.
-    /// </summary>
-    public string? MerchantAccountId { get; init; }
-
-    /// <summary>
-    /// Optional parameter to filter by cardholder account ID.
-    /// </summary>
-    public string? CardholderAccountId { get; init; }
-
-    /// <summary>
-    /// Optional parameter to filter by a comma separated list of dispute IDs.
-    /// </summary>
-    public IReadOnlyList<string>? DisputeIds { get; init; }
-
-    /// <summary>
-    /// Optional parameter to filter by a comma separated list of payment IDs.
-    /// </summary>
-    public IReadOnlyList<string>? PaymentIds { get; init; }
+    public DisputeFilter? Filter { get; init; }
 
     public string? OrderBy { get; init; }
 
     /// <summary>
-    /// Where to continue: the <c>nextCursor</c> of the previous page. Leave it out for the first page.
+    /// Where to continue. Do not build it: it is part of the <c>next</c> link in the previous page's <c>Link</c> header. Leave it out for the first page.
     /// </summary>
     public string? Cursor { get; init; }
 

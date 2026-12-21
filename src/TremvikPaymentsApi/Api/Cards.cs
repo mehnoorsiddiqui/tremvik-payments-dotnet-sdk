@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using TremvikPaymentsApi.Core;
 using TremvikPaymentsApi.Core.Authentication;
 using TremvikPaymentsApi.Core.Exceptions;
+using TremvikPaymentsApi.Core.Extensions;
 using TremvikPaymentsApi.Core.Models;
 using TremvikPaymentsApi.Core.Pagination;
 using TremvikPaymentsApi.Core.Pagination.States;
@@ -342,18 +343,21 @@ public sealed class Cards
     /// Token scopes needed: <c>read:cards</c>.
     /// </para>
     /// <para>
-    /// Returns one page at a time: pass the page's <c>nextCursor</c> as <c>cursor</c> to get the next one.
+    /// Returns one page at a time. The next page's URL is in the answer's <c>Link</c> header, as <c>&lt;url&gt;; rel="next"</c>; there is no <c>Link</c> header after the last page. The page body has no cursor: follow the link as it is.
     /// </para>
     /// </remarks>
     public Pageable<CardPage, Card> ListCards(ListCardsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.ExecutePaged(
-            CursorState.Create<CardPage>(request.Cursor, (response, _) => response.NextCursor),
-            state => new ApiRequest(
+            LinkState.Create<CardPage>(
                 _server.Default("/cards"),
+                [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
+                (_, headers) => headers.GetLinkHeaderUrl("Link", "next")),
+            state => new ApiRequest(
+                state.Url,
                 [],
-                [new Param("cursor", state.Cursor), new Param("limit", request.Limit)],
+                state.Query,
                 [new HeaderParam("Account-Id", request.AccountId)],
                 HttpMethod.Get,
                 EmptyBody.Instance,
@@ -379,18 +383,21 @@ public sealed class Cards
     /// Token scopes needed: <c>read:cards</c>.
     /// </para>
     /// <para>
-    /// Returns one page at a time: pass the page's <c>nextCursor</c> as <c>cursor</c> to get the next one.
+    /// Returns one page at a time. The next page's URL is in the answer's <c>Link</c> header, as <c>&lt;url&gt;; rel="next"</c>; there is no <c>Link</c> header after the last page. The page body has no cursor: follow the link as it is.
     /// </para>
     /// </remarks>
     public Pageable<ApiResult<CardPage, ListCardsError>, Card> ListCardsAsResult(ListCardsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.ExecutePagedResult(
-            CursorState.Create<CardPage>(request.Cursor, (response, _) => response.NextCursor),
-            state => new ApiRequest(
+            LinkState.Create<CardPage>(
                 _server.Default("/cards"),
+                [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
+                (_, headers) => headers.GetLinkHeaderUrl("Link", "next")),
+            state => new ApiRequest(
+                state.Url,
                 [],
-                [new Param("cursor", state.Cursor), new Param("limit", request.Limit)],
+                state.Query,
                 [new HeaderParam("Account-Id", request.AccountId)],
                 HttpMethod.Get,
                 EmptyBody.Instance,

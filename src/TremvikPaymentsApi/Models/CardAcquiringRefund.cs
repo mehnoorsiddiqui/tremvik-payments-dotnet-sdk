@@ -63,7 +63,7 @@ public record CardAcquiringRefund
     public RefundAmountDetails? AmountDetails { get; init; }
 
     /// <summary>
-    /// What the card network reported for this refund; <c>cardPayment.failureCode</c> says why a refund failed.
+    /// What the card network reported for this refund; <c>cardPayment.failure_code</c> says why a refund failed.
     /// </summary>
     [JsonPropertyName("processingDetails")]
     public required RefundProcessingDetails ProcessingDetails
