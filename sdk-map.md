@@ -9,7 +9,7 @@
 | SDK display name | Tremvik Payments API |
 | Root namespace | `TremvikPaymentsApi` |
 | Target frameworks | `net10.0`, `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
-| API spec version | `3.1.0` |
+| API spec version | `3.1.1` |
 | Generator | APIMatic |
 
 Staleness check: the API spec version above changes when the SDK is regenerated from a new spec. If a lookup here fails to compile, trust the compiler and re-read the source file named in the row.
@@ -232,7 +232,7 @@ Each links to a sub-page with one row per operation: signature, the request reco
 | --- | --- | --- |
 | Records (plain `record` data models) | 755 | `src/TremvikPaymentsApi/Models/` |
 | Unions (`OneOf`) — variant factories + `TryGet…` + `Match` | 2 | `src/TremvikPaymentsApi/Models/OneOf/` |
-| Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 6 | `src/TremvikPaymentsApi/Models/AnyOf/` |
+| Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 7 | `src/TremvikPaymentsApi/Models/AnyOf/` |
 | Compositions (`AllOf`) — constituent types as `required` properties | 6 | `src/TremvikPaymentsApi/Models/AllOf/` |
 | Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 136 | `src/TremvikPaymentsApi/Models/Enums/` |
 | Typed error classes (`: ApiError`, one per Case A operation) | 207 | `src/TremvikPaymentsApi/Errors/` |

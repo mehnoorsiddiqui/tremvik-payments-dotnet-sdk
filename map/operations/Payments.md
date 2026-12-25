@@ -89,7 +89,7 @@ Accessor: `client.Payments` · Source: `src/TremvikPaymentsApi/Api/Payments.cs` 
 - **Returns**: `VoidModel`
 - **Result**: `Task<ApiResult<VoidModel, CreateVoidError>> CreateVoidAsResult(CreateVoidRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateVoidError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorDetails([NotNullWhen(true)] out ErrorDetails? value)` [400, 404, 409, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 403, 429, 500, 504] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorDetails([NotNullWhen(true)] out ErrorDetails? value)` [400, 404, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 403, 429, 500, 504] · `TryGetCreateVoidConflict([NotNullWhen(true)] out CreateVoidConflict? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -98,6 +98,7 @@ Accessor: `client.Payments` · Source: `src/TremvikPaymentsApi/Api/Payments.cs` 
 | `VoidModel` | `src/TremvikPaymentsApi/Models/VoidModel.cs` |
 | `CreateVoidError` | `src/TremvikPaymentsApi/Errors/CreateVoidError.cs` |
 | `ErrorDetails` | `src/TremvikPaymentsApi/Models/ErrorDetails.cs` |
+| `CreateVoidConflict` | `src/TremvikPaymentsApi/Models/AnyOf/CreateVoidConflict.cs` |
 
 ### GetCapture
 

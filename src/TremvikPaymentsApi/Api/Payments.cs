@@ -333,7 +333,7 @@ public sealed class Payments
     /// Token scopes needed: <c>write:payments</c>.
     /// </para>
     /// <para>
-    /// Errors (400, 404, 409, 422) come back as <c>ErrorDetails</c>.
+    /// Errors (400, 404, 409, 422) come back as <c>ErrorDetails</c>. The one exception is a <c>409</c> for an <c>x-idempotency-key</c> that was already used: its body is the original <c>Void</c>.
     /// </para>
     /// <para>
     /// There is no reversal operation. To give a whole card payment back, read it first. While its card result (<c>processingDetails.cardPayment.status</c>) is <c>authorized</c> it has not settled: void it (POST /payments/{paymentId}/voids). Once it is <c>settled</c> or <c>completed</c>, refund it (POST /payments/{paymentId}/refunds). A settled payment can no longer be voided (<c>409</c>). Do not refund a payment that has not settled: a void releases the charge before the customer is ever billed.
@@ -379,7 +379,7 @@ public sealed class Payments
     /// Token scopes needed: <c>write:payments</c>.
     /// </para>
     /// <para>
-    /// Errors (400, 404, 409, 422) come back as <c>ErrorDetails</c>.
+    /// Errors (400, 404, 409, 422) come back as <c>ErrorDetails</c>. The one exception is a <c>409</c> for an <c>x-idempotency-key</c> that was already used: its body is the original <c>Void</c>.
     /// </para>
     /// <para>
     /// There is no reversal operation. To give a whole card payment back, read it first. While its card result (<c>processingDetails.cardPayment.status</c>) is <c>authorized</c> it has not settled: void it (POST /payments/{paymentId}/voids). Once it is <c>settled</c> or <c>completed</c>, refund it (POST /payments/{paymentId}/refunds). A settled payment can no longer be voided (<c>409</c>). Do not refund a payment that has not settled: a void releases the charge before the customer is ever billed.

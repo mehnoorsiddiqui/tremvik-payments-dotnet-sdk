@@ -13581,7 +13581,7 @@ For a card payment created with manual capture, a void can also release all or p
 
 Token scopes needed: `write:payments`.
 
-Errors (400, 404, 409, 422) come back as `ErrorDetails`.
+Errors (400, 404, 409, 422) come back as `ErrorDetails`. The one exception is a `409` for an `x-idempotency-key` that was already used: its body is the original `Void`.
 
 There is no reversal operation. To give a whole card payment back, read it first. While its card result (`processingDetails.cardPayment.status`) is `authorized` it has not settled: void it (POST /payments/{paymentId}/voids). Once it is `settled` or `completed`, refund it (POST /payments/{paymentId}/refunds). A settled payment can no longer be voided (`409`). Do not refund a payment that has not settled: a void releases the charge before the customer is ever billed.
 
